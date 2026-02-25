@@ -1,0 +1,70 @@
+:root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #f8fafc;
+    --accent: #38bdf8;
+    --operator: #fbbf24;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    touch-action: manipulation; /* Menghilangkan delay tap di mobile */
+}
+
+.calculator-card {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 360px;
+    padding: 20px;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.display {
+    text-align: right;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+}
+
+#equation { color: #94a3b8; font-size: 0.9rem; min-height: 1.2rem; }
+#result { color: var(--text); font-size: 2.5rem; font-weight: bold; overflow: hidden; }
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    background: #334155;
+    border: none;
+    padding: 20px 0;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.1s ease; /* Transisi smooth */
+}
+
+/* Efek saat ditekan (paling penting buat mobile) */
+.btn:active {
+    transform: scale(0.92);
+    background: #475569;
+}
+
+.operator { color: var(--operator); }
+.solve { 
+    background: var(--accent); 
+    grid-column: span 2; 
+    color: var(--bg);
+}
+.solve:active { background: #7dd3fc; }
